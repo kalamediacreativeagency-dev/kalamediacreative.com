@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+out/
+
+# Local reference/scraping artifacts
+_reference/
+
+# Local SQLite database (keep production DB safe on cPanel)
+kala.db
+kala.db-shm
+kala.db-wal
+
+# User uploaded media (keep folder via .gitkeep)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Environment variables
+.env
+.env.local
+.env*.local
+
+# TypeScript & OS files
+tsconfig.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.zip

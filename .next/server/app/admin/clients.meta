@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/clients/layout,_N_T_/admin/clients/page,_N_T_/admin/clients"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ef454cb76f2ced5f0c42f1e57d9519edd6c8331406447a52a8160923699c1f14/$/admin/clients",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/clients/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,47 @@
+name: Build for cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Remove build cache
+        run: rm -rf .next/cache
+
+      - name: Publish built app to deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan deploy
+          # Allow .next (without cache) to be committed on deploy branch
+          sed -i '/^\.next\/$/d' .gitignore
+          git add -A
+          git add -f .next
+          git commit -m "Deploy build from ${{ github.sha }}"
+          git push -f origin deploy

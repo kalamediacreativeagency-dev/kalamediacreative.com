@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/why-us/layout,_N_T_/admin/why-us/page,_N_T_/admin/why-us"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/58681345b4d739a1643b1d1f2ff06c6b297d09fdd89b9845f243e5879a4b6863/$/admin/why-us",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/why-us/page"
+    },
+    "isFallback": false
+  }
+}

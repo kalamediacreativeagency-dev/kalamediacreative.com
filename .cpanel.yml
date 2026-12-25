@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - /bin/bash -c "chmod -R u+rwX,go+rX .next public 2>/dev/null || true"
+    - /bin/bash -c "mkdir -p tmp public/uploads && touch tmp/restart.txt"
