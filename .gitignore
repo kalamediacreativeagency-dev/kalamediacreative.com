@@ -26,3 +26,4 @@ public/uploads/*
 tsconfig.tsbuildinfo
 .DS_Store
 Thumbs.db
+*.zip

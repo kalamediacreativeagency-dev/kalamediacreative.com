@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("admin@kalamediacreative.com");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -39,11 +40,7 @@ export default function AdminLoginPage() {
             alt="Kala Media Creative"
             className="h-10 w-auto object-contain"
           />
-          <div className="mt-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#998058]/40 bg-[#998058]/15 text-[#998058]">
-            <Lock className="h-5 w-5" />
-          </div>
-          <h1 className="mt-4 font-heading text-2xl font-bold text-white">CMS Admin Login</h1>
-          <p className="mt-1 text-sm text-[#ADADAD]">
+          <p className="mt-4 text-sm text-[#ADADAD]">
             Masuk untuk mengelola konten Kala Media Creative.
           </p>
         </div>
@@ -72,14 +69,24 @@ export default function AdminLoginPage() {
             <label className="mb-1.5 block font-ui text-xs font-semibold uppercase tracking-wider text-[#998058]">
               Password
             </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Masukkan password admin"
-              className="w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-[#998058]"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Masukkan password admin"
+                className="w-full rounded-xl border border-white/15 bg-black/40 py-3 pl-4 pr-11 text-sm text-white outline-none focus:border-[#998058]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#ADADAD] transition hover:text-[#998058]"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           <button
@@ -90,11 +97,6 @@ export default function AdminLoginPage() {
             {loading ? "Memproses..." : "Masuk ke Dashboard"}
           </button>
         </form>
-
-        <p className="mt-6 text-center text-xs text-[#ADADAD]">
-          Default: <code className="text-white/80">admin@kalamediacreative.com</code> /{" "}
-          <code className="text-white/80">kalaadmin2026</code>
-        </p>
       </div>
     </div>
   );
