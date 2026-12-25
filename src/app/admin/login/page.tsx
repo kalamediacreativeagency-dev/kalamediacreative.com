@@ -9,6 +9,7 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("admin@kalamediacreative.com");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +20,7 @@ export default function AdminLoginPage() {
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, remember }),
     });
     const json = await res.json();
     setLoading(false);
@@ -88,6 +89,16 @@ export default function AdminLoginPage() {
               </button>
             </div>
           </div>
+
+          <label className="flex cursor-pointer select-none items-center gap-2.5 pt-1 text-sm text-[#ADADAD]">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(e) => setRemember(e.target.checked)}
+              className="h-4 w-4 rounded border-white/20 bg-black/40 accent-[#998058]"
+            />
+            <span>Ingat saya (30 hari)</span>
+          </label>
 
           <button
             type="submit"

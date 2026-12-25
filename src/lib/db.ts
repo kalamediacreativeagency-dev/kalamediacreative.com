@@ -139,8 +139,8 @@ function createSchema(db: Database.Database) {
 export function seedIfEmpty(db: Database.Database) {
   const userCount = (db.prepare("SELECT COUNT(*) as c FROM users").get() as { c: number }).c;
   if (userCount === 0) {
-    const adminEmail = process.env.ADMIN_EMAIL || "admin@kalamediacreative.com";
-    const adminPassword = process.env.ADMIN_PASSWORD || "kalaadmin2026";
+    const adminEmail = (process.env.ADMIN_EMAIL || "admin@kalamediacreative.com").trim();
+    const adminPassword = (process.env.ADMIN_PASSWORD || "kalaadmin2026").trim();
     const hash = bcrypt.hashSync(adminPassword, 10);
     db.prepare("INSERT INTO users (email, password_hash, name) VALUES (?, ?, ?)").run(
       adminEmail,

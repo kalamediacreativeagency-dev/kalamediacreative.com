@@ -8,6 +8,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+    const remember = Boolean(body.remember);
 
     if (!email || !password) {
       return NextResponse.json({ error: "Email dan password wajib diisi." }, { status: 400 });
@@ -15,14 +16,14 @@ export async function POST(req: NextRequest) {
 
     const db = getDb();
     const user = db
-      .prepare("SELECT id, email, name, password_hash FROM users WHERE LOWER(email) = ?")
+      .prepare("SELECT id, email, name, password_hash FROM users WHERE LOWER(TRIM(email)) = ?")
       .get(email) as { id: number; email: string; name: string; password_hash: string } | undefined;
 
     if (!user || !bcrypt.compareSync(password, user.password_hash)) {
       return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });
     }
 
-    const { token, expiresAt } = createSession(user.id);
+    const { token, expiresAt } = createSession(user.id, remember);
     const res = NextResponse.json({
       ok: true,
       user: { id: user.id, email: user.email, name: user.name },
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      expires: new Date(expiresAt),
+      ...(remember ? { expires: new Date(expiresAt) } : {}),
     });
     return res;
   } catch (err) {

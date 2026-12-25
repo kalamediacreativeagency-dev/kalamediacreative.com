@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { getDb } from "./db";
 
 export const SESSION_COOKIE_NAME = "kmc_session";
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+const SESSION_TTL_SHORT_MS = 1000 * 60 * 60 * 24; // 24 hours (when "Ingat saya" is unchecked)
+const SESSION_TTL_REMEMBER_MS = 1000 * 60 * 60 * 24 * 30; // 30 days (when "Ingat saya" is checked)
 
 export interface SessionUser {
   id: number;
@@ -11,10 +12,14 @@ export interface SessionUser {
   name: string;
 }
 
-export function createSession(userId: number): { token: string; expiresAt: number } {
+export function createSession(
+  userId: number,
+  remember = false
+): { token: string; expiresAt: number } {
   const db = getDb();
   const token = crypto.randomBytes(32).toString("hex");
-  const expiresAt = Date.now() + SESSION_TTL_MS;
+  const ttl = remember ? SESSION_TTL_REMEMBER_MS : SESSION_TTL_SHORT_MS;
+  const expiresAt = Date.now() + ttl;
   db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
   db.prepare("INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)").run(
     token,
